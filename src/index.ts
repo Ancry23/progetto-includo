@@ -342,18 +342,19 @@ function avviaPagina(): void {
     aggiorna();
   }
 
-  elemento<HTMLFormElement>("form-iscrizione").addEventListener("submit", e => {
-    e.preventDefault();
-    esegui(() => partecipanti[scelta(iscrizionePartecipante)].iscrivitiCorso(corsi[scelta(iscrizioneCorso)]));
-  });
-  elemento<HTMLFormElement>("form-completamento").addEventListener("submit", e => {
-    e.preventDefault();
-    esegui(() => partecipanti[scelta(completamentoPartecipante)].completaCorso(corsi[scelta(completamentoCorso)]));
-  });
-  elemento<HTMLFormElement>("form-offerta").addEventListener("submit", e => {
-    e.preventDefault();
-    esegui(() => aziende[scelta(offertaAzienda)].offriPosizione(partecipanti[scelta(offertaPartecipante)], offertaPosizione.value));
-  });
+  // Le operazioni partono dal clic sul pulsante: alcuni ambienti, come l'anteprima di CodePen, bloccano l'invio dei moduli
+  function alClic(idModulo: string, operazione: () => void): void {
+    const pulsante = elemento<HTMLFormElement>(idModulo).querySelector("button");
+    if (!pulsante) throw new Error(`Pulsante mancante in #${idModulo}`);
+    pulsante.addEventListener("click", e => {
+      e.preventDefault();
+      esegui(operazione);
+    });
+  }
+
+  alClic("form-iscrizione", () => partecipanti[scelta(iscrizionePartecipante)].iscrivitiCorso(corsi[scelta(iscrizioneCorso)]));
+  alClic("form-completamento", () => partecipanti[scelta(completamentoPartecipante)].completaCorso(corsi[scelta(completamentoCorso)]));
+  alClic("form-offerta", () => aziende[scelta(offertaAzienda)].offriPosizione(partecipanti[scelta(offertaPartecipante)], offertaPosizione.value));
   offertaAzienda.addEventListener("change", aggiornaPosizioni);
 
   aggiorna();
