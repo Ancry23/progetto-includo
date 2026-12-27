@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IncluDO – formazione e inserimento lavorativo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="testata">
+    <div class="trama" aria-hidden="true"></div>
+    <div class="testata-testo">
+      <h1>IncluDO</h1>
+      <p>Percorsi gratuiti nei mestieri tradizionali del borgo per migranti e persone in riabilitazione sociale, insieme agli artigiani e alle aziende del territorio.</p>
+    </div>
+  </header>
+
+  <div class="impaginato">
+    <aside class="pannello-azioni">
+      <h2>Operazioni</h2>
+
+      <form id="form-iscrizione" class="modulo">
+        <h3>Iscrivi a un corso</h3>
+        <label for="iscrizione-partecipante">Partecipante</label>
+        <select id="iscrizione-partecipante"></select>
+        <label for="iscrizione-corso">Corso</label>
+        <select id="iscrizione-corso"></select>
+        <button type="submit">Iscrivi</button>
+      </form>
+
+      <form id="form-completamento" class="modulo">
+        <h3>Segna un corso come completato</h3>
+        <label for="completamento-partecipante">Partecipante</label>
+        <select id="completamento-partecipante"></select>
+        <label for="completamento-corso">Corso</label>
+        <select id="completamento-corso"></select>
+        <button type="submit">Segna come completato</button>
+      </form>
+
+      <form id="form-offerta" class="modulo">
+        <h3>Offri una posizione</h3>
+        <label for="offerta-azienda">Azienda</label>
+        <select id="offerta-azienda"></select>
+        <label for="offerta-posizione">Posizione</label>
+        <select id="offerta-posizione"></select>
+        <label for="offerta-partecipante">Partecipante</label>
+        <select id="offerta-partecipante"></select>
+        <button type="submit" id="offerta-invia">Offri posizione</button>
+      </form>
+
+      <p id="esito" class="esito" role="status" aria-live="polite">Scegli un'operazione: l'esito comparirà qui e nel registro.</p>
+
+      <h2>Registro</h2>
+      <ol id="registro" class="registro"></ol>
+    </aside>
+
+    <main class="contenuto">
+      <section aria-labelledby="titolo-corsi">
+        <h2 id="titolo-corsi">Corsi</h2>
+        <ul id="corsi" class="elenco-corsi"></ul>
+      </section>
+
+      <section aria-labelledby="titolo-partecipanti">
+        <h2 id="titolo-partecipanti">Partecipanti</h2>
+        <ul id="partecipanti" class="elenco-persone"></ul>
+      </section>
+
+      <section aria-labelledby="titolo-aziende">
+        <h2 id="titolo-aziende">Aziende partner</h2>
+        <ul id="aziende" class="elenco-aziende"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="dist/index.js"></script>
+</body>
+</html>

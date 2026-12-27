@@ -2,6 +2,8 @@
 
 Modello in TypeScript della struttura operativa di **IncluDO**, centro di formazione che insegna mestieri artigianali tradizionali a migranti e persone svantaggiate e li mette in contatto con aziende partner.
 
+Il modello si usa in due modi: da terminale, con gli esiti in console, oppure da una pagina web che mostra corsi, partecipanti e aziende e permette di fare le operazioni.
+
 ## Struttura
 
 | Elemento | Ruolo |
@@ -10,7 +12,11 @@ Modello in TypeScript della struttura operativa di **IncluDO**, centro di formaz
 | `ICorso` / `Corso` | Corso di formazione; metodo `aggiungiPartecipante(partecipante)` |
 | `IAzienda` / `Azienda` | Azienda partner; metodo `offriPosizione(partecipante, posizione)` |
 
-Tutto il codice è in `src/index.ts`, un solo file eseguibile anche su CodePen.
+| File | Contenuto |
+|---|---|
+| `src/index.ts` | Interfacce, classi, scenario di prova e logica della pagina |
+| `index.html` | Struttura della pagina |
+| `style.css` | Stile della pagina |
 
 ### Scelte progettuali
 - **Relazione sincronizzata**: iscriversi da `Partecipante` o aggiungere da `Corso` aggiorna entrambi i lati, senza doppioni.
@@ -18,6 +24,9 @@ Tutto il codice è in `src/index.ts`, un solo file eseguibile anche su CodePen.
 - **Offerte solo a chi è formato**: un'azienda può offrire una posizione solo a chi ha completato almeno un corso.
 - **Posizioni assegnate**: quando un'azienda offre una posizione, questa esce da `posizioniAperte`; offrire una posizione inesistente dà errore.
 - **Livello di istruzione** come tipo unione, per evitare valori non validi.
+- **Registro delle operazioni**: ogni esito passa da un'unica funzione, `registra`, che lo scrive in console e lo conserva per la pagina. Il modello resta lo stesso nei due usi.
+- **Pagina senza librerie**: TypeScript e DOM, senza framework. La logica della pagina parte solo se esiste `document`, quindi lo stesso file funziona anche con Node.
+- **Stile**: i colori richiamano i materiali dei mestieri insegnati (indaco dei tessuti, ocra degli smalti, oliva del legno) e i posti di ogni corso sono disegnati come punti di cucitura, pieni se occupati.
 
 ## Installazione e uso
 
@@ -32,9 +41,17 @@ npm start      # compila con tsc ed esegue dist/index.js
 
 L'output in console mostra iscrizioni, corsi completati, casi di errore e offerte di lavoro.
 
+### Pagina nel browser
+
+```bash
+npm run build  # compila src/index.ts in dist/index.js
+```
+
+Poi apri `index.html` nel browser. La pagina parte dallo stato dello scenario di prova: da lì si possono iscrivere partecipanti, segnare corsi come completati e offrire posizioni. Ogni esito compare sotto i moduli e nel registro.
+
 ### Configurazione
 
-Non servono variabili d'ambiente. Le opzioni di compilazione sono in `tsconfig.json`: modalità `strict`, target ES2020, output in `dist/`.
+Non servono variabili d'ambiente. Le opzioni di compilazione sono in `tsconfig.json`: modalità `strict`, target ES2020, librerie `ES2020` e `DOM`, output in `dist/`.
 
 ## Link
 - Repository: https://github.com/Ancry23/progetto-includo
