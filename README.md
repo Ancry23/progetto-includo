@@ -10,7 +10,7 @@ Modello in TypeScript della struttura operativa di **IncluDO**, centro di formaz
 | `ICorso` / `Corso` | Corso di formazione; metodo `aggiungiPartecipante(partecipante)` |
 | `IAzienda` / `Azienda` | Azienda partner; metodo `offriPosizione(partecipante, posizione)` |
 
-Tutto il codice è in `src/index.ts` (un solo file, così si incolla facilmente su CodePen).
+Tutto il codice è in `src/index.ts`, un solo file eseguibile anche su CodePen.
 
 ### Scelte progettuali
 - **Relazione sincronizzata**: iscriversi da `Partecipante` o aggiungere da `Corso` aggiorna entrambi i lati, senza doppioni.
@@ -39,4 +39,3 @@ Non servono variabili d'ambiente. Le opzioni di compilazione sono in `tsconfig.j
 ## Link
 - Repository: https://github.com/Ancry23/progetto-includo
 - CodePen: https://codepen.io/Ancry23/pen/vEZBGVq
-- Presentazione PDF: _da aggiungere_

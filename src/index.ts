@@ -1,5 +1,4 @@
 // IncluDO – modello della struttura operativa
-// File unico: si può incollare così com'è nella tab "JS" di CodePen (preprocessore TypeScript).
 
 // ===================== Interfacce =====================
 
