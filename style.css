@@ -210,6 +210,8 @@ dd { margin: 0; }
 .introduzione { max-width: 40rem; margin: -0.5rem 0 1rem; color: var(--testo-tenue); }
 .griglia-moduli { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; align-items: start; }
 .griglia-moduli .modulo { margin-bottom: 0; }
+/* L'esito compare sotto il pulsante: allunga solo il modulo verso il basso, campi e pulsante restano fermi */
+.esito-modulo { margin: 0.5rem 0 0; background: var(--calce); font-size: 0.875rem; }
 
 /* ---------- Schermi piccoli ---------- */
 

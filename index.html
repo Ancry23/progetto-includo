@@ -73,7 +73,6 @@
       <section aria-labelledby="titolo-nuovi">
         <h2 id="titolo-nuovi">Nuovi dati</h2>
         <p class="introduzione">I nuovi partecipanti, corsi e aziende restano finché la pagina è aperta: ricaricandola si torna allo scenario iniziale.</p>
-        <p id="esito-nuovi" class="esito" role="status" aria-live="polite" hidden></p>
         <div class="griglia-moduli">
           <form id="form-nuovo-partecipante" class="modulo">
             <h3>Nuovo partecipante</h3>
@@ -90,6 +89,7 @@
             <label for="nuovo-partecipante-ambito">Ambito di interesse</label>
             <input id="nuovo-partecipante-ambito" type="text" autocomplete="off">
             <button type="submit">Aggiungi partecipante</button>
+            <p class="esito esito-modulo" role="status" aria-live="polite" hidden></p>
           </form>
 
           <form id="form-nuovo-corso" class="modulo">
@@ -105,6 +105,7 @@
             <label for="nuovo-corso-posti">Posti disponibili, da 1 a 30</label>
             <input id="nuovo-corso-posti" type="number" min="1" max="30" step="1" value="10">
             <button type="submit">Aggiungi corso</button>
+            <p class="esito esito-modulo" role="status" aria-live="polite" hidden></p>
           </form>
 
           <form id="form-nuova-azienda" class="modulo">
@@ -118,6 +119,7 @@
             <label for="nuova-azienda-posizioni">Posizioni aperte, separate da virgole</label>
             <input id="nuova-azienda-posizioni" type="text" placeholder="Tirocinio, Apprendista" autocomplete="off">
             <button type="submit">Aggiungi azienda</button>
+            <p class="esito esito-modulo" role="status" aria-live="polite" hidden></p>
           </form>
         </div>
       </section>

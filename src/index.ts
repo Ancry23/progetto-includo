@@ -333,7 +333,7 @@ function avviaPagina(): void {
     aggiornaPosizioni();
   }
 
-  // Esegue un'operazione e mostra il suo esito (anche vicino al modulo, se indicato)
+  // Esegue un'operazione e mostra il suo esito: sotto il pulsante del modulo, se ne ha uno, altrimenti nel pannello delle operazioni
   let primaOperazione = true;
   function esegui(operazione: () => void, esitoVicino?: HTMLElement): void {
     if (primaOperazione) {
@@ -343,17 +343,21 @@ function avviaPagina(): void {
     const prima = registro.length;
     operazione();
     const ultima = registro.length > prima ? registro[registro.length - 1] : undefined;
-    for (const riquadro of esitoVicino ? [esito, esitoVicino] : [esito]) {
-      riquadro.textContent = ultima ? ultima.messaggio : "Nessuna modifica: l'operazione era già stata fatta.";
-      riquadro.className = `esito esito-${ultima ? ultima.tipo : "avviso"}`;
-      riquadro.hidden = false;
-    }
+    // Nasconde gli esiti rimasti negli altri moduli
+    document.querySelectorAll<HTMLElement>(".esito-modulo").forEach(r => { if (r !== esitoVicino) r.hidden = true; });
+    const riquadro = esitoVicino ?? esito;
+    riquadro.textContent = ultima ? ultima.messaggio : "Nessuna modifica: l'operazione era già stata fatta.";
+    // Cambia solo il colore dell'esito e lascia le altre classi del riquadro
+    riquadro.classList.remove("esito-info", "esito-ok", "esito-avviso", "esito-errore");
+    riquadro.classList.add(`esito-${ultima ? ultima.tipo : "avviso"}`);
+    riquadro.hidden = false;
     aggiorna();
   }
 
   // Le operazioni partono dal clic sul pulsante: alcuni ambienti, come l'anteprima di CodePen, bloccano l'invio dei moduli
-  function alClic(idModulo: string, operazione: () => void, esitoVicino?: HTMLElement): void {
+  function alClic(idModulo: string, operazione: () => void): void {
     const modulo = elemento<HTMLFormElement>(idModulo);
+    const esitoVicino = modulo.querySelector<HTMLElement>(".esito-modulo") ?? undefined;
     const pulsante = modulo.querySelector("button");
     if (!pulsante) throw new Error(`Pulsante mancante in #${idModulo}`);
     pulsante.addEventListener("click", e => {
@@ -381,7 +385,6 @@ function avviaPagina(): void {
     Object.keys(campi).filter(etichetta => campi[etichetta] === "");
   const stessoNome = (a: string, b: string): boolean => a.toLowerCase() === b.toLowerCase();
   const svuota = (idModulo: string): void => elemento<HTMLFormElement>(idModulo).reset();
-  const esitoNuovi = elemento<HTMLParagraphElement>("esito-nuovi");
 
   const livelloNuovo = elemento<HTMLSelectElement>("nuovo-partecipante-livello");
   livelloNuovo.innerHTML = (Object.keys(descrizioneIstruzione) as LivelloIstruzione[])
@@ -405,7 +408,7 @@ function avviaPagina(): void {
     partecipanti.push(new Partecipante(nome, cognome, paese, livello, elencoDaVirgole("nuovo-partecipante-lingue"), ambito));
     registra("ok", `➕ ${nome} ${cognome} aggiunto/a ai partecipanti.`);
     svuota("form-nuovo-partecipante");
-  }, esitoNuovi);
+  });
 
   alClic("form-nuovo-corso", () => {
     const titolo = campo("nuovo-corso-titolo");
@@ -433,7 +436,7 @@ function avviaPagina(): void {
     corsi.push(new Corso(titolo, descrizione, settore, durata, posti));
     registra("ok", `➕ Corso "${titolo}" aggiunto (${posti} posti).`);
     svuota("form-nuovo-corso");
-  }, esitoNuovi);
+  });
 
   alClic("form-nuova-azienda", () => {
     const nome = campo("nuova-azienda-nome");
@@ -450,9 +453,10 @@ function avviaPagina(): void {
     }
     const posizioni = elencoDaVirgole("nuova-azienda-posizioni");
     aziende.push(new Azienda(nome, settore, descrizione, posizioni));
-    registra("ok", `➕ ${nome} aggiunta alle aziende partner (${posizioni.length} posizioni aperte).`);
+    const quante = posizioni.length === 1 ? "1 posizione aperta" : `${posizioni.length} posizioni aperte`;
+    registra("ok", `➕ ${nome} aggiunta alle aziende partner (${quante}).`);
     svuota("form-nuova-azienda");
-  }, esitoNuovi);
+  });
 
   aggiorna();
 }
