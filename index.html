@@ -69,6 +69,58 @@
         <h2 id="titolo-aziende">Aziende partner</h2>
         <ul id="aziende" class="elenco-aziende"></ul>
       </section>
+
+      <section aria-labelledby="titolo-nuovi">
+        <h2 id="titolo-nuovi">Nuovi dati</h2>
+        <p class="introduzione">I nuovi partecipanti, corsi e aziende restano finché la pagina è aperta: ricaricandola si torna allo scenario iniziale.</p>
+        <p id="esito-nuovi" class="esito" role="status" aria-live="polite" hidden></p>
+        <div class="griglia-moduli">
+          <form id="form-nuovo-partecipante" class="modulo">
+            <h3>Nuovo partecipante</h3>
+            <label for="nuovo-partecipante-nome">Nome</label>
+            <input id="nuovo-partecipante-nome" type="text" autocomplete="off">
+            <label for="nuovo-partecipante-cognome">Cognome</label>
+            <input id="nuovo-partecipante-cognome" type="text" autocomplete="off">
+            <label for="nuovo-partecipante-paese">Paese di origine</label>
+            <input id="nuovo-partecipante-paese" type="text" autocomplete="off">
+            <label for="nuovo-partecipante-livello">Livello di istruzione</label>
+            <select id="nuovo-partecipante-livello"></select>
+            <label for="nuovo-partecipante-lingue">Lingue, separate da virgole</label>
+            <input id="nuovo-partecipante-lingue" type="text" placeholder="Arabo, Italiano A2" autocomplete="off">
+            <label for="nuovo-partecipante-ambito">Ambito di interesse</label>
+            <input id="nuovo-partecipante-ambito" type="text" autocomplete="off">
+            <button type="submit">Aggiungi partecipante</button>
+          </form>
+
+          <form id="form-nuovo-corso" class="modulo">
+            <h3>Nuovo corso</h3>
+            <label for="nuovo-corso-titolo">Titolo</label>
+            <input id="nuovo-corso-titolo" type="text" autocomplete="off">
+            <label for="nuovo-corso-descrizione">Descrizione</label>
+            <textarea id="nuovo-corso-descrizione" rows="3"></textarea>
+            <label for="nuovo-corso-settore">Settore</label>
+            <input id="nuovo-corso-settore" type="text" autocomplete="off">
+            <label for="nuovo-corso-durata">Durata in ore</label>
+            <input id="nuovo-corso-durata" type="number" min="1" max="2000" step="1">
+            <label for="nuovo-corso-posti">Posti disponibili, da 1 a 30</label>
+            <input id="nuovo-corso-posti" type="number" min="1" max="30" step="1" value="10">
+            <button type="submit">Aggiungi corso</button>
+          </form>
+
+          <form id="form-nuova-azienda" class="modulo">
+            <h3>Nuova azienda</h3>
+            <label for="nuova-azienda-nome">Nome</label>
+            <input id="nuova-azienda-nome" type="text" autocomplete="off">
+            <label for="nuova-azienda-settore">Settore</label>
+            <input id="nuova-azienda-settore" type="text" autocomplete="off">
+            <label for="nuova-azienda-descrizione">Descrizione</label>
+            <textarea id="nuova-azienda-descrizione" rows="3"></textarea>
+            <label for="nuova-azienda-posizioni">Posizioni aperte, separate da virgole</label>
+            <input id="nuova-azienda-posizioni" type="text" placeholder="Tirocinio, Apprendista" autocomplete="off">
+            <button type="submit">Aggiungi azienda</button>
+          </form>
+        </div>
+      </section>
     </main>
   </div>
 

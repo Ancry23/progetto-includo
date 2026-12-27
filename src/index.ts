@@ -214,8 +214,11 @@ function avviaPagina(): void {
   };
   const sicuro = (testo: string): string =>
     testo.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
+  // Riempie un menu a tendina mantenendo, se possibile, la voce già scelta
   const riempi = (select: HTMLSelectElement, voci: string[]): void => {
+    const prima = select.value;
     select.innerHTML = voci.map((voce, i) => `<option value="${i}">${sicuro(voce)}</option>`).join("");
+    if (prima !== "" && Number(prima) < voci.length) select.value = prima;
   };
   const scelta = (select: HTMLSelectElement): number => Number(select.value);
 
@@ -230,14 +233,16 @@ function avviaPagina(): void {
   const offertaInvia = elemento<HTMLButtonElement>("offerta-invia");
   const esito = elemento<HTMLParagraphElement>("esito");
 
-  const nomi = partecipanti.map(p => p.nomeCompleto);
-  const titoli = corsi.map(c => c.titolo);
-  riempi(iscrizionePartecipante, nomi);
-  riempi(completamentoPartecipante, nomi);
-  riempi(offertaPartecipante, nomi);
-  riempi(iscrizioneCorso, titoli);
-  riempi(completamentoCorso, titoli);
-  riempi(offertaAzienda, aziende.map(a => a.nome));
+  function aggiornaElenchi(): void {
+    const nomi = partecipanti.map(p => p.nomeCompleto);
+    const titoli = corsi.map(c => c.titolo);
+    riempi(iscrizionePartecipante, nomi);
+    riempi(completamentoPartecipante, nomi);
+    riempi(offertaPartecipante, nomi);
+    riempi(iscrizioneCorso, titoli);
+    riempi(completamentoCorso, titoli);
+    riempi(offertaAzienda, aziende.map(a => a.nome));
+  }
 
   function aggiornaPosizioni(): void {
     const posizioni = aziende[scelta(offertaAzienda)].posizioniAperte;
@@ -286,7 +291,7 @@ function avviaPagina(): void {
           </div>
           <p class="dettaglio">${sicuro(p.paeseOrigine)}, ${descrizioneIstruzione[p.livelloIstruzione]}</p>
           <dl>
-            <dt>Lingue</dt><dd>${sicuro(p.competenzeLinguistiche.join(", "))}</dd>
+            <dt>Lingue</dt><dd>${p.competenzeLinguistiche.length ? sicuro(p.competenzeLinguistiche.join(", ")) : "non indicate"}</dd>
             <dt>Interesse</dt><dd>${sicuro(p.ambitoInteresse)}</dd>
             <dt>Corsi</dt><dd>${p.corsi.length ? sicuro(p.corsi.map(c => c.titolo).join(", ")) : "nessuno"}</dd>
           </dl>
@@ -324,12 +329,13 @@ function avviaPagina(): void {
     disegnaPartecipanti();
     disegnaAziende();
     disegnaRegistro();
+    aggiornaElenchi();
     aggiornaPosizioni();
   }
 
-  // Esegue un'operazione e mostra il suo esito
+  // Esegue un'operazione e mostra il suo esito (anche vicino al modulo, se indicato)
   let primaOperazione = true;
-  function esegui(operazione: () => void): void {
+  function esegui(operazione: () => void, esitoVicino?: HTMLElement): void {
     if (primaOperazione) {
       registra("info", "--- Operazioni dalla pagina ---");
       primaOperazione = false;
@@ -337,25 +343,116 @@ function avviaPagina(): void {
     const prima = registro.length;
     operazione();
     const ultima = registro.length > prima ? registro[registro.length - 1] : undefined;
-    esito.textContent = ultima ? ultima.messaggio : "Nessuna modifica: l'operazione era già stata fatta.";
-    esito.className = `esito esito-${ultima ? ultima.tipo : "avviso"}`;
+    for (const riquadro of esitoVicino ? [esito, esitoVicino] : [esito]) {
+      riquadro.textContent = ultima ? ultima.messaggio : "Nessuna modifica: l'operazione era già stata fatta.";
+      riquadro.className = `esito esito-${ultima ? ultima.tipo : "avviso"}`;
+      riquadro.hidden = false;
+    }
     aggiorna();
   }
 
   // Le operazioni partono dal clic sul pulsante: alcuni ambienti, come l'anteprima di CodePen, bloccano l'invio dei moduli
-  function alClic(idModulo: string, operazione: () => void): void {
-    const pulsante = elemento<HTMLFormElement>(idModulo).querySelector("button");
+  function alClic(idModulo: string, operazione: () => void, esitoVicino?: HTMLElement): void {
+    const modulo = elemento<HTMLFormElement>(idModulo);
+    const pulsante = modulo.querySelector("button");
     if (!pulsante) throw new Error(`Pulsante mancante in #${idModulo}`);
     pulsante.addEventListener("click", e => {
       e.preventDefault();
-      esegui(operazione);
+      esegui(operazione, esitoVicino);
     });
+    // Il tasto Invio passa dal clic sul pulsante: qui si evita solo il ricaricamento della pagina
+    modulo.addEventListener("submit", e => e.preventDefault());
   }
 
   alClic("form-iscrizione", () => partecipanti[scelta(iscrizionePartecipante)].iscrivitiCorso(corsi[scelta(iscrizioneCorso)]));
   alClic("form-completamento", () => partecipanti[scelta(completamentoPartecipante)].completaCorso(corsi[scelta(completamentoCorso)]));
   alClic("form-offerta", () => aziende[scelta(offertaAzienda)].offriPosizione(partecipanti[scelta(offertaPartecipante)], offertaPosizione.value));
   offertaAzienda.addEventListener("change", aggiornaPosizioni);
+
+  // ----- Nuovi partecipanti, corsi e aziende -----
+
+  const campo = (id: string): string => elemento<HTMLInputElement | HTMLTextAreaElement>(id).value.trim();
+  const elencoDaVirgole = (id: string): string[] => campo(id).split(",").map(v => v.trim()).filter(v => v !== "");
+  const interoTra = (id: string, minimo: number, massimo: number): number | undefined => {
+    const valore = Number(campo(id));
+    return campo(id) !== "" && Number.isInteger(valore) && valore >= minimo && valore <= massimo ? valore : undefined;
+  };
+  const mancanti = (campi: Record<string, string>): string[] =>
+    Object.keys(campi).filter(etichetta => campi[etichetta] === "");
+  const stessoNome = (a: string, b: string): boolean => a.toLowerCase() === b.toLowerCase();
+  const svuota = (idModulo: string): void => elemento<HTMLFormElement>(idModulo).reset();
+  const esitoNuovi = elemento<HTMLParagraphElement>("esito-nuovi");
+
+  const livelloNuovo = elemento<HTMLSelectElement>("nuovo-partecipante-livello");
+  livelloNuovo.innerHTML = (Object.keys(descrizioneIstruzione) as LivelloIstruzione[])
+    .map(livello => `<option value="${livello}">${livello}</option>`).join("");
+
+  alClic("form-nuovo-partecipante", () => {
+    const nome = campo("nuovo-partecipante-nome");
+    const cognome = campo("nuovo-partecipante-cognome");
+    const paese = campo("nuovo-partecipante-paese");
+    const ambito = campo("nuovo-partecipante-ambito");
+    const vuoti = mancanti({ nome, cognome, "paese di origine": paese, "ambito di interesse": ambito });
+    if (vuoti.length > 0) {
+      registra("errore", `❌ Nuovo partecipante: compila ${vuoti.join(", ")}.`);
+      return;
+    }
+    if (partecipanti.some(p => stessoNome(p.nomeCompleto, `${nome} ${cognome}`))) {
+      registra("errore", `❌ ${nome} ${cognome} è già tra i partecipanti.`);
+      return;
+    }
+    const livello = livelloNuovo.value as LivelloIstruzione;
+    partecipanti.push(new Partecipante(nome, cognome, paese, livello, elencoDaVirgole("nuovo-partecipante-lingue"), ambito));
+    registra("ok", `➕ ${nome} ${cognome} aggiunto/a ai partecipanti.`);
+    svuota("form-nuovo-partecipante");
+  }, esitoNuovi);
+
+  alClic("form-nuovo-corso", () => {
+    const titolo = campo("nuovo-corso-titolo");
+    const descrizione = campo("nuovo-corso-descrizione");
+    const settore = campo("nuovo-corso-settore");
+    const vuoti = mancanti({ titolo, descrizione, settore });
+    if (vuoti.length > 0) {
+      registra("errore", `❌ Nuovo corso: compila ${vuoti.join(", ")}.`);
+      return;
+    }
+    const durata = interoTra("nuovo-corso-durata", 1, 2000);
+    if (durata === undefined) {
+      registra("errore", "❌ Nuovo corso: la durata deve essere un numero intero di ore, da 1 a 2000.");
+      return;
+    }
+    const posti = interoTra("nuovo-corso-posti", 1, 30);
+    if (posti === undefined) {
+      registra("errore", "❌ Nuovo corso: i posti devono essere un numero intero, da 1 a 30.");
+      return;
+    }
+    if (corsi.some(c => stessoNome(c.titolo, titolo))) {
+      registra("errore", `❌ Esiste già un corso "${titolo}".`);
+      return;
+    }
+    corsi.push(new Corso(titolo, descrizione, settore, durata, posti));
+    registra("ok", `➕ Corso "${titolo}" aggiunto (${posti} posti).`);
+    svuota("form-nuovo-corso");
+  }, esitoNuovi);
+
+  alClic("form-nuova-azienda", () => {
+    const nome = campo("nuova-azienda-nome");
+    const settore = campo("nuova-azienda-settore");
+    const descrizione = campo("nuova-azienda-descrizione");
+    const vuoti = mancanti({ nome, settore, descrizione });
+    if (vuoti.length > 0) {
+      registra("errore", `❌ Nuova azienda: compila ${vuoti.join(", ")}.`);
+      return;
+    }
+    if (aziende.some(a => stessoNome(a.nome, nome))) {
+      registra("errore", `❌ ${nome} è già tra le aziende partner.`);
+      return;
+    }
+    const posizioni = elencoDaVirgole("nuova-azienda-posizioni");
+    aziende.push(new Azienda(nome, settore, descrizione, posizioni));
+    registra("ok", `➕ ${nome} aggiunta alle aziende partner (${posizioni.length} posizioni aperte).`);
+    svuota("form-nuova-azienda");
+  }, esitoNuovi);
 
   aggiorna();
 }

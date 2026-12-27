@@ -2,7 +2,7 @@
 
 Modello in TypeScript della struttura operativa di **IncluDO**, centro di formazione che insegna mestieri artigianali tradizionali a migranti e persone svantaggiate e li mette in contatto con aziende partner.
 
-Il modello si usa in due modi: da terminale, con gli esiti in console, oppure da una pagina web che mostra corsi, partecipanti e aziende e permette di fare le operazioni.
+Il modello si usa in due modi: da terminale, con gli esiti in console, oppure da una pagina web che mostra corsi, partecipanti e aziende e permette di fare le operazioni e di aggiungere nuovi dati.
 
 ## Struttura
 
@@ -25,6 +25,7 @@ Il modello si usa in due modi: da terminale, con gli esiti in console, oppure da
 - **Posizioni assegnate**: quando un'azienda offre una posizione, questa esce da `posizioniAperte`; offrire una posizione inesistente dà errore.
 - **Livello di istruzione** come tipo unione, per evitare valori non validi.
 - **Registro delle operazioni**: ogni esito passa da un'unica funzione, `registra`, che lo scrive in console e lo conserva per la pagina. Il modello resta lo stesso nei due usi.
+- **Nuovi dati dalla pagina**: si possono aggiungere partecipanti, corsi e aziende. I campi vengono controllati (obbligatori, numeri interi, nessun doppione) e i nuovi oggetti si creano con le stesse classi del modello. Restano finché la pagina è aperta: non c'è un database.
 - **Pagina senza librerie**: TypeScript e DOM, senza framework. La logica della pagina parte solo se esiste `document`, quindi lo stesso file funziona anche con Node.
 - **Stile**: i colori richiamano i materiali dei mestieri insegnati (indaco dei tessuti, ocra degli smalti, oliva del legno) e i posti di ogni corso sono disegnati come punti di cucitura, pieni se occupati.
 
@@ -47,7 +48,7 @@ L'output in console mostra iscrizioni, corsi completati, casi di errore e offert
 npm run build  # compila src/index.ts in dist/index.js
 ```
 
-Poi apri `index.html` nel browser. La pagina parte dallo stato dello scenario di prova: da lì si possono iscrivere partecipanti, segnare corsi come completati e offrire posizioni. Ogni esito compare sotto i moduli e nel registro.
+Poi apri `index.html` nel browser. La pagina parte dallo stato dello scenario di prova: da lì si possono iscrivere partecipanti, segnare corsi come completati, offrire posizioni e aggiungere nuovi partecipanti, corsi e aziende. Ogni esito compare sotto i moduli e nel registro.
 
 ### Configurazione
 

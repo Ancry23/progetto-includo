@@ -78,7 +78,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- Operazioni ---------- */
 
-.pannello-azioni { position: sticky; top: 1.5rem; }
+.pannello-azioni { min-width: 0; }
 
 .modulo {
   display: grid;
@@ -94,9 +94,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 label { font-size: 0.875rem; color: var(--testo-tenue); }
 
-select, button { font: inherit; }
+select, input, textarea, button { font: inherit; }
 
-select {
+select, input, textarea {
   width: 100%;
   padding: 0.5rem;
   color: var(--indaco);
@@ -115,6 +115,9 @@ button {
   border-radius: 4px;
   cursor: pointer;
 }
+
+textarea { resize: vertical; }
+input::placeholder { color: #8a90a8; }
 
 button:hover { background: var(--indaco); }
 button:disabled { background: var(--filo); color: var(--testo-tenue); cursor: not-allowed; }
@@ -204,10 +207,15 @@ dd { margin: 0; }
 
 .vuoto { font-size: 0.875rem; color: var(--testo-tenue); }
 
+/* ---------- Nuovi dati ---------- */
+
+.introduzione { max-width: 40rem; margin: -0.5rem 0 1rem; color: var(--testo-tenue); }
+.griglia-moduli { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; align-items: start; }
+.griglia-moduli .modulo { margin-bottom: 0; }
+
 /* ---------- Schermi piccoli ---------- */
 
 @media (max-width: 54rem) {
   .impaginato { grid-template-columns: 1fr; }
-  .pannello-azioni { position: static; }
   .registro { max-height: 16rem; }
 }
