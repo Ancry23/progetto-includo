@@ -1,7 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@500;700&display=swap");
 
-/* Colori presi dai materiali dei mestieri: indaco dei tessuti, ocra degli smalti,
-   oliva del legno, robbia delle tinture, su un fondo a calce */
 :root {
   --calce: #f2f3ef;
   --bianco: #ffffff;
