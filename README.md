@@ -38,5 +38,5 @@ Non servono variabili d'ambiente. Le opzioni di compilazione sono in `tsconfig.j
 
 ## Link
 - Repository: https://github.com/Ancry23/progetto-includo
-- CodePen: _da aggiungere_
+- CodePen: https://codepen.io/Ancry23/pen/vEZBGVq
 - Presentazione PDF: _da aggiungere_
